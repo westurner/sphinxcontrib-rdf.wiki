@@ -31,35 +31,39 @@ RDF Directive
 
 .. code:: rst
 
-	.. rdf::
-       type: <rdflib_type> 
-       uri: [default: docname#number]
-       display: all, raw, show, template
-       template: templatename.j2
+   .. rdf::
+      type: <rdflib_type> 
+      uri: [default: docname#number]
+      display: all, raw, show, template
+      template: templatename.j2
 
 .. code:: rst
 
-    .. rdf::
-       type: jsonld
-       display: raw
-       
-	   {"@type": "Thing",
-        "name": "Thingname",
-        "description": "Thingdesc",
-        "url": "https://github.com/westurner/sphinxcontrib-rdf"
-        }
+   .. rdf::
+      type: jsonld
+      display: raw
+      
+      {"@type": "Thing",
+         "name": "Thingname",
+         "description": "Thingdesc",
+         "url": "https://github.com/westurner/sphinxcontrib-rdf",
+      }
 
 .. code:: rst
 
 	.. rdf::
-       type: yamlld
-       display: all
-       
-	   @type: Thing
-       name: Thingname
-       description: Thingdesc
-       url: https://github.com/westurner/sphinxcontrib-rdf
+      type: yamlld
+      display: all
 
+      @type: Thing
+      name: Thingname
+      description: Thingdesc
+      url: https://github.com/westurner/sphinxcontrib-rdf
+
+
+JSON-LD
+--------
+- [ ] Parse as JSON5 (comments, trailing commas)?
 
 YAML-LD
 --------
@@ -78,21 +82,21 @@ Currently, I have this syntax in wrdrd/docs and westurner/tools:
 
 .. code:: rst
 
-    .. _refname1:
-    .. index:: Subjectname
+   .. _refname1:
+   .. index:: Subjectname
 
-    Subjectname
-    =============
-    | Wikipedia:
-    | Homepage:
-    | Src: [git|hg] <url>
-    | Docs
+      Subjectname
+      =============
+      | Wikipedia:
+      | Homepage:
+      | Src: [git|hg] <url>
+      | Docs
 
-    Descriptino paragraph
+      Descriptino paragraph
 
-    Extended description:
+      Extended description:
 
-    - and e.g. list items
+      - and e.g. list items
 
 
 I would like to generate RDF from this with minimal syntax modifications
@@ -106,21 +110,21 @@ if possible.
 
 - [ ] Is ``||`` reserved in the docutils syntax?
 
-  .. code:: rst
+   .. code:: rst
 
-   subject.name
-   =============
-   || attr: value
-   || attr: value @en
-   || attr: `<https://example.org>`__ @en
+      subject.name
+      =============
+      || attr: value
+      || attr: value @en
+      || attr: `<https://example.org>`__ @en
 
 - [ ] To support RDF, we need to be able to specify language tags
   on repeated attribute instances
 - [ ] How can we specify the @type of a subject heading?
 
-  - Every heading implies skos:Concept
-  - [ ] heading type directive that applies to all headings
-  - [ ] read the ``|| @type`` attribute
+   - Every heading implies skos:Concept
+   - [ ] heading type directive that applies to all headings
+   - [ ] read the ``|| @type`` attribute
 
 
   .. code:: rst
@@ -136,9 +140,9 @@ if possible.
 - If we're extending the syntax,
   maybe it'd be better to extend list items?
 
-  .. code:: rst
+   .. code:: rst
 
-    subject.name
-    ============
-    * | attr:value
-    * : attr:value
+      subject.name
+      ============
+      * | attr:value
+      * : attr:value
