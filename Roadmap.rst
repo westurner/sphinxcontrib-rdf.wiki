@@ -53,6 +53,7 @@ RDF Directive
 
 .. code:: rst
 
+   #
 	.. rdf::
       type: yamlld
       display: all
