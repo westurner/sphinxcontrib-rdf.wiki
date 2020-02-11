@@ -4,6 +4,8 @@ Roadmap
 
 .. contents::
 
+Objectives
+------------
 | name: Objectives
 | @type:Completeable:
 
@@ -105,8 +107,8 @@ if possible.
 - Starting attribute lines with ``|`` (``^\s*|\(.*\)``)
   is convenient but ambiguous/lossy because:
 
-  - ``|`` signifies TODO
-  - it doesn't support line continuations
+   - ``|`` signifies TODO
+   - it doesn't support line continuations
 
 - [ ] Is ``||`` reserved in the docutils syntax?
 
