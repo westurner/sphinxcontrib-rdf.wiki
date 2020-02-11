@@ -150,3 +150,16 @@ if possible.
      ============
      * | attr:value
      * : attr:value
+
+Jupyter
+========
+- [ ] Do the same within Jupyter notebooks
+- [ ] ... "nbmeta"
+
+- [ ] pygments-highlight raw rdf block
+- [ ] display rdf with a generic template
+- [ ] display rdf with a custom template
+- [ ] generate individual named graphs
+- [ ] aggregate all RDF output into accessible JSON-LD
+- [ ] document-level structured metadata
+- [ ] cell-level structured data
