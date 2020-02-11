@@ -104,47 +104,47 @@ Currently, I have this syntax in wrdrd/docs and westurner/tools:
 I would like to generate RDF from this with minimal syntax modifications
 if possible.
 
- - Starting attribute lines with ``|`` (``^\s*|\(.*\)``)
-   is convenient but ambiguous/lossy because:
+- Starting attribute lines with ``|`` (``^\s*|\(.*\)``)
+  is convenient but ambiguous/lossy because:
 
-   - ``|`` signifies TODO
-   - it doesn't support line continuations
+  - ``|`` signifies TODO
+  - it doesn't support line continuations
 
- - [ ] Is ``||`` reserved in the docutils syntax?
+- [ ] Is ``||`` reserved in the docutils syntax?
 
-   .. code:: rst
+  .. code:: rst
 
-      subject.name
-      =============
-      || attr: value
-      || attr: value @en
-      || attr: `<https://example.org>`__ @en
+     subject.name
+     =============
+     || attr: value
+     || attr: value @en
+     || attr: `<https://example.org>`__ @en
 
- - [ ] To support RDF, we need to be able to specify language tags
-   on repeated attribute instances
- - [ ] How can we specify the @type of a subject heading?
+- [ ] To support RDF, we need to be able to specify language tags
+  on repeated attribute instances
+- [ ] How can we specify the @type of a subject heading?
 
-   - Every heading implies skos:Concept
-   - [ ] heading type directive that applies to all headings
-   - [ ] read the ``|| @type`` attribute
+  - Every heading implies skos:Concept
+  - [ ] heading type directive that applies to all headings
+  - [ ] read the ``|| @type`` attribute
 
 
   .. code:: rst
 
-      .. setheadingtype:: http://schema.org/SoftwareApplication
+     .. setheadingtype:: http://schema.org/SoftwareApplication
 
-      .. setheadingtype::
-         type: ["http://schema.org/SoftwareApplication",
-                  "http://schema.org/Organization"]
+     .. setheadingtype::
+        type: ["http://schema.org/SoftwareApplication",
+                 "http://schema.org/Organization"]
 
 
 
- - If we're extending the syntax,
-   maybe it'd be better to extend list items?
+- If we're extending the syntax,
+  maybe it'd be better to extend list items?
 
-   .. code:: rst
+  .. code:: rst
 
-      subject.name
-      ============
-      * | attr:value
-      * : attr:value
+     subject.name
+     ============
+     * | attr:value
+     * : attr:value
