@@ -1,0 +1,68 @@
+==========
+Roadmap
+==========
+
+.. contents::
+
+name: Objectives
+@type:Completeable:
+
+- Extend docutils and/or sphinx (w/ roles and directives)
+- Extend docutils if justified
+- Static RDFa in RST
+- JSON-LD in RST
+- YAML-LD in RST
+- Hook to do validation of structured data
+
+Plan:
+- rdf directive
+- rdfa
+
+
+## RDF Directive
+- Docutils/sphinx directive to include RDF in RST for sphinx HTML
+- Display modes: [(both (raw, show (default template)), templatepath.j2
+- Syntax highlight raw
+- and/or formatted w/ template
+- Generate files on disk from data in documents
+- Include data from files
+
+::
+
+	.. rdf::
+       type: <rdflib_type> 
+       uri: [default: docname#number]
+       display: all, raw, show, template
+       template: templatename.j2
+
+::
+
+	.. rdf::
+       type: jsonld
+       display: raw
+       
+	   {"@type": "Thing",
+        "name": "Thingname",
+        "description": "Thingdesc",
+        "url": "https://github.com/westurner/sphinxcontrib-rdf"
+        }
+
+::
+
+	.. rdf::
+       type: yamlld
+       display: all
+       
+	   @type: Thing
+       name: Thingname
+       description: Thingdesc
+       url: https://github.com/westurner/sphinxcontrib-rdf
+
+
+## YAML-LD
+- [ ] Extend/fork rdflib-jsonld w/ yaml.load and yaml.dump support
+
+## Sphinx builder
+- [ ] Collect data from all rdf directives into named graphs <docpath.ext(s)>
+- [ ] Collect data from all rdf directives into one large graph (implicit edges from rdf:uri to subjects therein)
+- [ ] (requires extending docutils) shorthand syntax that doesn't require so much indentation
