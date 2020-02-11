@@ -93,7 +93,8 @@ Currently, I have this syntax in wrdrd/docs and westurner/tools:
       | Wikipedia:
       | Homepage:
       | Src: [git|hg] <url>
-      | Docs
+      | Docs:
+      | Docs:
 
       Descriptino paragraph
 
